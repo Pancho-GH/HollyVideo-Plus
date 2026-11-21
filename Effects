@@ -1987,5 +1987,11 @@
 		"args": 0,
 		"params": [],
 		"syntax": ""
+	},
+	"pitch slide": {
+		"code": "multipitch #x (idx/#fc)*12",
+		"args": 0,
+		"params": [],
+		"syntax": ""
 	}
 }
