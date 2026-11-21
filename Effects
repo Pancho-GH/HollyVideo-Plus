@@ -1995,7 +1995,7 @@
 		"syntax": ""
     },
 	"f*cking woople": {
-		"code": "haah # 33\nvegaswave # 15 2 0.05 3.142 0 0 0 0\ncopy # #$\nconvert #$ audio/flac\nmultipitch #$ 0,0.1,0.3,0.5,0.7\naudioputreplace # #$",
+		"code": "haah # 33\nvegaswave # 15 2 0.02 3.142 0 0 0 0\ncopy # #$\nconvert #$ audio/flac\nmultipitch #$ 0,0.1,0.3,0.5,0.7\naudioputreplace # #$",
 		"args": 0,
 		"params": [],
 		"syntax": ""
