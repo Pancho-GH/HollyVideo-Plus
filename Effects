@@ -2217,5 +2217,155 @@
 		"args": 0,
 		"params": [],
 		"syntax": ""
+    },
+    "multipitch": {
+		"code": "copy # #$\nconvert #$ audio/wav\nmultipitch #$ {arg:1} engine={or:{arg:2}|elastique} formants={or:{arg:3}|false}\naudioputreplace # #$ true",
+		"args": 3,
+		"params": [
+			"{arg:1}",
+			"{arg:2}",
+			"{arg:3}"
+		],
+		"syntax": "<...pitches> <engine> ?<preserve_formants>"
+	},
+	"g minor 3": {
+		"code": "hueshifthsl # 0 -100\nhueshiftccs # offset=64\nswaprgba # 00b\nflop #\ntvsimulator # 0.5\nflop #\ncopy # #$\nconvert #$ audio/wav\nmultipitch #$ 0,6 engine=elastique\naudioputreplace # #$ true",
+		"args": 0,
+		"params": [],
+		"syntax": ""
+	},
+	"ffmpeg": {
+		"code": "ffmpeg # {eval:{arg:1}}",
+		"args": 1,
+		"params": [
+			"{arg:1}"
+		],
+		"syntax": "<...code>"
+	},
+	"fat x": {
+		"code": "ffmpeg # -filter_complex \"[0:v]format=gbrp,split[src][hm];[hm]format=gbrp16le,colorchannelmixer=rr=0.333333:rg=0.333333:rb=0.333333:gr=0.333333:gg=0.333333:gb=0.333333:br=0.333333:bg=0.333333:bb=0.333333,extractplanes=g,scale=160:90:flags=area,pad=216:146:28:28,fillborders=28:28:28:28:smear,boxblur=3.5:10,crop=160:90:28:28,split[hx][hy];[hx]geq=lum='clip(32768+0.00940337*(p(X+1,Y)-p(X-1,Y)),0,65535)',scale=640:360:flags=bicubic,geq=lum='mod(floor((X-(W-1)/2)*1.00000000+(W-1)/2+(p(X,Y)-32768)/2+0.5),W)'[xm];[hy]geq=lum='clip(32768+0.00940337*(p(X,Y+1)-p(X,Y-1)),0,65535)',scale=640:360:flags=bicubic,geq=lum='mod(floor((Y-(H-1)/2)*1.00000000+(H-1)/2+(p(X,Y)-32768)/2+0.5),H)'[ym];[src]scale=640:360:flags=bicubic,format=gbrp[big];[big][xm][ym]remap,scale=640:360:flags=area,format=rgb24[v]\" -map \"[v]\" -map 0:a -preset ultrafast -q:v 1 -c:a copy\nresize # 0w 0h\ncopy # #$\nconvert #$ audio/wav\nmultipitch #$ -4 engine=elastique\naudioequalizer #$ -50 -10 10 10 10 5 0\naudioputreplace # #$ true",
+		"args": 0,
+		"params": [],
+		"syntax": ""
+	},
+	"robot": {
+		"code": "load https://cdn.discordapp.com/attachments/1508784841800421436/1582257004179750972/a.mp3?ex=6b22172a&is=6b20c5aa&hm=39fadb33a0f56d809ec9256bdcc7cc9a561c8d7a972f6a8a2d647d04a2678902& robot\ngradientmap # red cyan blue black\ncopy # #$\nconvert #$ audio/wav\nvocoder #$ robot 48\naudioputreplace # #$ true",
+		"args": 0,
+		"params": [],
+		"syntax": ""
+	},
+	"more testosterone": {
+		"code": "load https://cdn.discordapp.com/attachments/1508784841800421436/1582496062336278668/a.mp3?ex=6b22f5ce&is=6b21a44e&hm=610cf1778436fdc9cb7d7257890eb952f7e92265d6161c4d8eb30d72b63d76a4& mt\ngradientmap # red rgba(0,0,0,0) blue black\ncopy # #$\nconvert #$ audio/wav\nmultipitch #$ -5 engine=elastique\nvocoder #$ mt 96\naudioputreplace # #$ true",
+		"args": 0,
+		"params": [],
+		"syntax": ""
+	},
+	"backing voices": {
+		"code": "load https://cdn.discordapp.com/attachments/1508784841800421436/1582521640464416788/a.mp3?ex=6b230da0&is=6b21bc20&hm=737b4a8f91aeb9d36c1c918f2a1c501cb6200246673811a110759dbe4ab8cbbd& bv\nlightrays # 1 1\ngradientmap # blue white black\ncopy # #$\nconvert #$ audio/wav\ncopy #$ #$$\nmultipitch #$$ 3 engine=elastique\naudioreverb #$$\nvocoder #$$ bv 36\naudioputmix #$ #$$\nvolume #$\naudioputreplace # #$ true",
+		"args": 0,
+		"params": [],
+		"syntax": ""
+	},
+	"white robotic dimension": {
+		"code": "load https://cdn.discordapp.com/attachments/1508784841800421436/1582585911479369940/a.mp3?ex=6b23497c&is=6b21f7fc&hm=d08c4d373913e5953137b8abf4740b27beb4991f750ccc077109e8bf81843e74& wrd\ngradientmap # rgba(0,0,0,0) rgb(99,117,225),0.25 white,0.65\ncopy # #$\nconvert #$ audio/wav\nvocoder #$ wrd 96\naudioputreplace # #$ true",
+		"args": 0,
+		"params": [],
+		"syntax": ""
+	},
+	"percy": {
+		"code": "hueshifthsl # 180\ncopy # #$\nconvert #$ audio/wav\nmultipitch #$ 5 engine=elastique\naudioputreplace # #$ true",
+		"args": 0,
+		"params": [],
+		"syntax": ""
+	},
+	"i spoiled x": {
+		"code": "haah #\ndetunnel #\nwiggle # left 100 4 2/3 true\ntunnel #\ncopy # #$\nconvert #$ audio/wav\nspeed #$ 1.1\naudiovibrato #$ points=\"0,1 1,-1\" semitones=12 frequency=1\nrepeatduration #$ #d\naudioputreplace # #$ true",
+		"args": 0,
+		"params": [],
+		"syntax": ""
+	},
+	"colorama": {
+		"code": "gradientmap # red yellow lime cyan blue magenta red\ncopy # #$\nconvert #$ audio/wav\naudioreverb #$ 0.7**10 100 1\naudioreverb #$ 0.7**9 90 1\naudioreverb #$ 0.7**8 80 1\naudioreverb #$ 0.7**7 70 1\naudioreverb #$ 0.7**6 60 1\naudioreverb #$ 0.7**5 50 1\naudioreverb #$ 0.7**4 40 1\naudioreverb #$ 0.7**3 30 1\naudioreverb #$ 0.7**2 20 1\naudioreverb #$ 0.7 10 1\naudioputreplace # #$",
+		"args": 0,
+		"params": [],
+		"syntax": ""
+	},
+	"sad waves": {
+		"code": "load https://cdn.discordapp.com/attachments/1508784841800421436/1582531653656383599/a.mp3?ex=6b2316f4&is=6b21c574&hm=bd72bd027478dbb42f1c4bebc5094eff9d8d1582c15561bf5944bb029aaae0a6& grumble\nvegaswave # 0 0 0 0 0 5 0.1 0\nvegaswave # 0 5.4 0.05 0 0 5.4 0.05 0\ncopy # #$\nconvert #$ audio/wav\ncopy #$ #$$\naudiodestroy #$$\nmultipitch #$$ -12 engine=elastique\naudioequalizer #$$ 10 5 0 0 0 5 10\nvocoder #$$ grumble 512\nvolume #$$ 3\naudioputmix #$ #$$\nvolume #$\naudioputreplace # #$",
+		"args": 0,
+		"params": [],
+		"syntax": ""
+	},
+	"b major": {
+		"code": "hueshiftyiq # 257\ntvsimulator # 0.75\ncopy # #$\nconvert #$ audio/wav\naudiochorus #$ 1 50 20 36 0.75\nmultipitch #$ 2.5 engine=elastique\naudioputreplace # #$",
+		"args": 0,
+		"params": [],
+		"syntax": ""
+	},
+	"metal": {
+		"code": "gradientmap # rgb(88,88,88) white black\ncopy # #$\nconvert #$ audio/wav\naudioreverb #$ 0.7**10 20 1\naudioreverb #$ 0.7**9 18 1\naudioreverb #$ 0.7**8 16 1\naudioreverb #$ 0.7**7 14 1\naudioreverb #$ 0.7**6 12 1\naudioreverb #$ 0.7**5 10 1\naudioreverb #$ 0.7**4 8 1\naudioreverb #$ 0.7**3 6 1\naudioreverb #$ 0.7**2 4 1\naudioreverb #$ 0.7 2 1\naudioputreplace # #$",
+		"args": 0,
+		"params": [],
+		"syntax": ""
+	},
+	"red out": {
+		"code": "gradientmap # black red\ncopy # #$\nconvert #$ audio/wav\nmultipitch #$ -10 engine=elastique\naudioputreplace # #$",
+		"args": 0,
+		"params": [],
+		"syntax": ""
+	},
+	"orange out": {
+		"code": "gradientmap # black rgb(255,128,0)\ncopy # #$\nconvert #$ audio/wav\nmultipitch #$ -5 engine=elastique\naudioputreplace # #$",
+		"args": 0,
+		"params": [],
+		"syntax": ""
+	},
+	"yellow out": {
+		"code": "gradientmap # black yellow\ncopy # #$\nconvert #$ audio/wav\nmultipitch #$ 10.5 engine=elastique\naudioputreplace # #$",
+		"args": 0,
+		"params": [],
+		"syntax": ""
+	},
+	"green out": {
+		"code": "gradientmap # black lime\ncopy # #$\nconvert #$ audio/wav\nmultipitch #$ 24 engine=elastique\naudioputreplace # #$",
+		"args": 0,
+		"params": [],
+		"syntax": ""
+	},
+	"cyan out": {
+		"code": "gradientmap # black cyan\ncopy # #$\nconvert #$ audio/wav\nmultipitch #$ 12 engine=elastique\naudioputreplace # #$",
+		"args": 0,
+		"params": [],
+		"syntax": ""
+	},
+	"blue out": {
+		"code": "gradientmap # black blue\ncopy # #$\nconvert #$ audio/wav\nmultipitch #$ 7 engine=elastique\naudioputreplace # #$",
+		"args": 0,
+		"params": [],
+		"syntax": ""
+	},
+	"purple out": {
+		"code": "gradientmap # black magenta\ncopy # #$\nconvert #$ audio/wav\nmultipitch #$ 16 engine=elastique\naudioputreplace # #$",
+		"args": 0,
+		"params": [],
+		"syntax": ""
+	},
+	"pink out": {
+		"code": "gradientmap # black rgb(255,0,192)\ncopy # #$\nconvert #$ audio/wav\nmultipitch #$ 5 engine=elastique\naudioputreplace # #$",
+		"args": 0,
+		"params": [],
+		"syntax": ""
+	},
+	"dais group": {
+		"code": "hueshifthsl # -162\ncopy # #$\nconvert #$ audio/wav\nmultipitch #$ -5 engine=elastique\naudioputreplace # #$",
+		"args": 0,
+		"params": [],
+		"syntax": ""
+	},
+	"peac group": {
+		"code": "hueshifthsl # 180\ninvert #\ncopy # #$\nconvert #$ audio/wav\nmultipitch #$ 5 engine=elastique\naudioputreplace # #$",
+		"args": 0,
+		"params": [],
+		"syntax": ""
 	}
 }
